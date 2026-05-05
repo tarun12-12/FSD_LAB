@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: lightblue;
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 8px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            margin: 6px 0;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+
+        input[type="radio"] {
+            width: auto;
+            margin-left: 10px;
+        }
+
+        button {
+            width: 100%;
+            background: green;
+            color: white;
+            padding: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        input:invalid {
+            border: 2px solid red;
+        }
+
+        input:valid {
+            border: 2px solid green;
+        }
+
+        #output {
+            margin-top: 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<form id="voteForm">
+    <h3 align="center">Voting Registration</h3>
+
+    Name:
+    <input type="text" id="name" required>
+
+    Email:
+    <input type="email" id="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"  required>
+
+    Aadhaar Number:
+    <input type="text" id="aadhaar" maxlength="12" pattern="[0-9]{12}" required>
+
+    Voter ID:
+    <input type="text" id="voterid" maxlength="10"pattern="[A-Za-z]{3}[0-9]{7}" placeholder="ABC1234567" required>
+
+    DOB:
+    <input type="date" id="dob" required>
+
+    Gender:<br>
+    <input type="radio" name="gender" value="Male" required> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <input type="radio" name="gender" value="Others"> Others
+    <br><br>
+
+    Permanent   Address:
+    <textarea id="address"></textarea>
+
+    Mobile:
+    <input type="text" id="mobile" maxlength="10" pattern="[6-9][0-9]{9}"  required>
+
+    <button type="button" onclick="register()">Register</button>
+
+    <p id="output"></p>
+</form>
+
+<script>
+function register() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let aadhaar = document.getElementById("aadhaar").value;
+    let voterid = document.getElementById("voterid").value;
+    let mobile = document.getElementById("mobile").value;
+    let dobInput = document.getElementById("dob").value;
+    let aadhaarPattern = /^[0-9]{12}$/;
+    if (!aadhaarPattern.test(aadhaar)) {
+        alert("Aadhaar must be exactly 12 digits");
+        return;
+    }
+    let voterPattern = /^[A-Za-z]{3}[0-9]{7}$/;
+    if (!voterPattern.test(voterid)) {
+        alert("Voter ID should be 3 letters followed by 7 digits (e.g., ABC1234567)");
+        return;
+    }
+    let mobilePattern = /^[6-9][0-9]{9}$/;
+    if (!mobilePattern.test(mobile)) {
+        alert("Enter a valid 10-digit mobile number starting with 6-9");
+        return;
+    }
+    let emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+    if (!emailPattern.test(email)) {
+        alert("Enter a valid email address");
+        return;
+    }
+    let dob = new Date(dobInput);
+    let today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    let monthDiff = today.getMonth() - dob.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+        age--;
+    }
+
+    document.getElementById("output").innerHTML =
+        "<b>Name:</b> " + name + "<br>" +
+        "<b>Email:</b> " + email + "<br>" +
+        "<b>Voter ID:</b> " + voterid + "<br>" +
+        "<b>Age:</b> " + age + "<br>" +
+        "<b>Status:</b> " + (age >= 18 ? "Eligible to vote" : "Not eligible to vote");
+    document.getElementById("voteForm").reset();
+}
+</script>
+</body>
+</html>

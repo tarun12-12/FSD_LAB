@@ -1,0 +1,103 @@
+/* Layout & Background */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #7c9aa1 0%, #d8e4e5 100%);
+  font-family: 'Segoe UI', sans-serif;
+  padding: 40px 0;
+}
+
+.content-wrapper, .student-list-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.content-wrapper { gap: 40px; }
+
+/* Components: Card & Registration Card */
+.registration-card, .detail-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  width: 380px;
+}
+
+.registration-card h2 { color: #444; margin-bottom: 25px; }
+
+/* Form Elements */
+.form-group { margin-bottom: 15px; width: 100%; text-align: left; }
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.form-group input:focus { border-color: #4a90e2; }
+
+.btn-register {
+  width: 100%;
+  padding: 12px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-register:hover { background: #357abd; }
+
+/* Registered Detail Card */
+.detail-card { border-top: 5px solid #4a90e2; position: relative; }
+
+.status-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #d4edda;
+  color: #155724;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* Notifications (Snackbar) */
+.snackbar {
+  visibility: hidden;
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 300px;
+  background: #e74c3c;
+  color: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  z-index: 1000;
+}
+.gender-group {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.gender-group label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.snackbar.show { visibility: visible; animation: fade 3s; }
+
+@keyframes fade {
+  0%, 100% { top: 0; opacity: 0; }
+  10%, 90% { top: 30px; opacity: 1; }
+}
